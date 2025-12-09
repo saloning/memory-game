@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game - Upload Your Images</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Upload Screen -->
+    <div id="upload-screen" class="screen">
+        <div class="upload-container">
+            <h1>Memory Game</h1>
+            <p class="instructions">Upload 6-12 images to create your custom memory game!</p>
+            
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="image-input" multiple accept="image/*,.heic,.heif" hidden>
+                <div class="button-group">
+                    <label for="image-input" class="upload-button">
+                        <span>📁 Choose Images</span>
+                    </label>
+                    <button id="create-images-btn" class="upload-button create-button">
+                        <span>🎨 Create Images</span>
+                    </button>
+                </div>
+                <p class="upload-hint">Click to select multiple images or create random patterns</p>
+            </div>
+            
+            <div id="image-preview" class="image-preview"></div>
+            
+            <p class="change-theme-link" id="change-theme-link">Change Theme</p>
+            
+            <button id="start-game-btn" class="start-button" disabled>Start Game</button>
+            
+            <img src="sketch.jpeg" alt="Brain" class="brain-image">
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+        <div class="game-header">
+            <h2>Memory Game</h2>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Time:</span>
+                    <span id="timer">00:00</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Moves:</span>
+                    <span id="move-counter">0</span>
+                </div>
+            </div>
+            <div class="game-buttons">
+                <button id="pause-btn" class="pause-button">Pause Game</button>
+                <button id="restart-btn" class="restart-button">Restart Game</button>
+                <button id="end-btn" class="end-button">End Game</button>
+            </div>
+        </div>
+        
+        <div id="game-board" class="game-board"></div>
+        
+        <div id="win-message" class="win-message hidden">
+            <h2>🎉 Congratulations! 🎉</h2>
+            <p>You completed the game in <span id="final-time"></span> with <span id="final-moves"></span> moves!</p>
+            <button id="play-again-btn" class="play-again-button">Play Again</button>
+        </div>
+        
+        <div id="end-game-confirm" class="win-message hidden">
+            <h2>End Game?</h2>
+            <p>You have ended the game. Do you want to proceed with this action?</p>
+            <div class="confirm-buttons">
+                <button id="confirm-yes-btn" class="confirm-button confirm-yes">Yes</button>
+                <button id="confirm-no-btn" class="confirm-button confirm-no">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Selection Screen -->
+    <div id="theme-screen" class="screen hidden">
+        <div class="upload-container">
+            <div class="theme-container">
+                <h1>Change Theme</h1>
+                <p class="instructions">Select a theme for your memory game!</p>
+                
+                <div id="theme-options" class="theme-options">
+                    <div class="theme-option" data-theme="original">
+                        <div class="theme-icon">
+                            <img src="original theme/IMG_0027.jpg" alt="Original">
+                        </div>
+                        <p class="theme-label">original</p>
+                    </div>
+                    <div class="theme-option" data-theme="pattern">
+                        <div class="theme-icon">
+                            <img src="patterned theme/IMG_0023.jpg" alt="Pattern">
+                        </div>
+                        <p class="theme-label">pattern</p>
+                    </div>
+                    <div class="theme-option" data-theme="nature">
+                        <div class="theme-icon">
+                            <img src="nature theme/IMG_0032 2.jpg" alt="Nature">
+                        </div>
+                        <p class="theme-label">nature</p>
+                    </div>
+                    <div class="theme-option" data-theme="smiski">
+                        <div class="theme-icon">
+                            <img src="smiski theme/IMG_0038 2.jpg" alt="Smiski">
+                        </div>
+                        <p class="theme-label">smiski</p>
+                    </div>
+                </div>
+                
+                <button id="back-to-home-btn" class="start-button">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
